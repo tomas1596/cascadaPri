@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes float {
+  from {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) translateX(calc(var(--random-x, 0) * 1px));
+    opacity: 0;
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+    width: 2px;
+    height: 2px;
+  }
+  50% {
+    opacity: 1;
+    width: 100px;
+    height: 2px;
+  }
+  100% {
+    transform: translateX(300px) translateY(200px);
+    opacity: 0;
+    width: 2px;
+    height: 2px;
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(-3deg);
+  }
+}
+
+.animate-float {
+  animation: float linear forwards;
+}
+
+.shooting-star {
+  background: linear-gradient(90deg, transparent, white, transparent);
+  animation: shootingStar linear forwards;
+  box-shadow: 0 0 10px white, 0 0 20px white, 0 0 30px white;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.rotate-animation {
+  animation: rotate 3s ease-in-out infinite;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
